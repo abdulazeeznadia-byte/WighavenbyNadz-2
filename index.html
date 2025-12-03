@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WighavenbyNadz - Premium Wigs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s 0.4s both;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+            color: #667eea;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #764ba2;
+            margin-bottom: 1rem;
+        }
+
+        .buy-button {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .buy-button:hover {
+            opacity: 0.9;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-content h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-info h2 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .contact-card h3 {
+            color: #764ba2;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">WighavenbyNadz</div>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')">Home</a></li>
+                <li><a onclick="showPage('about')">About</a></li>
+                <li><a onclick="showPage('human-hair')">Human Hair</a></li>
+                <li><a onclick="showPage('synthetic')">Synthetic</a></li>
+                <li><a onclick="showPage('blend')">Blend</a></li>
+                <li><a onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="hero">
+            <h1>Welcome to WighavenbyNadz</h1>
+            <p>Premium Quality Wigs for Every Style</p>
+            <a class="cta-button" onclick="showPage('human-hair')">Shop Now</a>
+        </div>
+
+        <div class="container">
+            <h2 style="text-align: center; color: #667eea; margin-bottom: 3rem; font-size: 2.5rem;">Our Collections</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">💁‍♀️</div>
+                    <div class="product-info">
+                        <h3>100% Human Hair Wigs</h3>
+                        <p>Luxurious, natural-looking wigs made from premium human hair</p>
+                        <a class="cta-button" onclick="showPage('human-hair')" style="display: block; text-align: center;">Explore</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">✨</div>
+                    <div class="product-info">
+                        <h3>Synthetic Wigs</h3>
+                        <p>Affordable, low-maintenance wigs with stunning styles</p>
+                        <a class="cta-button" onclick="showPage('synthetic')" style="display: block; text-align: center;">Explore</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🌟</div>
+                    <div class="product-info">
+                        <h3>Blend Wigs</h3>
+                        <p>Perfect combination of human and synthetic hair</p>
+                        <a class="cta-button" onclick="showPage('blend')" style="display: block; text-align: center;">Explore</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <div class="container">
+            <div class="about-content">
+                <h2>About WighavenbyNadz</h2>
+                <p>Welcome to WighavenbyNadz, your premier destination for high-quality wigs that transform and empower. Founded with a passion for helping individuals express their unique style and confidence, we've dedicated ourselves to curating the finest selection of wigs available.</p>
+                
+                <p>At WighavenbyNadz, we understand that a wig is more than just an accessory—it's a form of self-expression, a confidence booster, and sometimes a necessity. That's why we're committed to providing only the highest quality products, from luxurious 100% human hair wigs to versatile synthetic and blend options.</p>
+                
+                <p>Our mission is to make premium wigs accessible to everyone, regardless of their needs or budget. Whether you're looking for a dramatic style change, dealing with hair loss, or simply want to try something new, we're here to help you find the perfect wig that makes you feel beautiful and confident.</p>
+                
+                <p>Every wig in our collection is carefully selected for its quality, comfort, and natural appearance. We believe that everyone deserves to look and feel their best, and we're honored to be part of your beauty journey.</p>
+                
+                <p>Thank you for choosing WighavenbyNadz. We look forward to helping you discover your perfect look!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Human Hair Wigs Page -->
+    <div id="human-hair" class="page">
+        <div class="container">
+            <h2 style="text-align: center; color: #667eea; margin-bottom: 3rem; font-size: 2.5rem;">100% Human Hair Wigs</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; font-size: 1.1rem;">Experience the luxury of our premium 100% human hair wigs. Natural, versatile, and long-lasting.</p>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">👱‍♀️</div>
+                    <div class="product-info">
+                        <h3>Luxury Straight Human Hair</h3>
+                        <p>Silky smooth straight hair, 16-24 inches</p>
+                        <div class="price">$299 - $499</div>
+                        <button class="buy-button">Contact to Order</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🦱</div>
+                    <div class="product-info">
+                        <h3>Curly Human Hair Wig</h3>
+                        <p>Natural curls, full volume, 14-22 inches</p>
+                        <div class="price">$349 - $549</div>
+                        <button class="buy-button">Contact to Order</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">💃</div>
+                    <div class="product-info">
+                        <h3>Body Wave Human Hair</h3>
+                        <p>Elegant waves, natural movement, 18-26 inches</p>
+                        <div class="price">$329 - $529</div>
+                        <button class="buy-button">Contact to Order</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🌊</div>
+                    <div class="product-info">
+                        <h3>Deep Wave Human Hair</h3>
+                        <p>Luxurious deep waves, 16-24 inches</p>
+                        <div class="price">$359 - $559</div>
+                        <button class="buy-button">Contact to Order</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">✨</div>
+                    <div class="product-info">
+                        <h3>Kinky Straight Human Hair</h3>
+                        <p>Textured natural look, 14-22 inches</p>
+                        <div class="price">$339 - $539</div>
+                        <button class="buy-button">Contact to Order</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">👸</div>
+                    <div class="product-info">
+                        <h3>Loose Wave Human Hair</h3>
+                        <p>Soft, romantic waves, 18-26 inches</p>
+                        <div class="price">$319 - $519</div>
+                        <button class="buy-button">Contact to Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Synthetic Wigs Page -->
+    <div id="synthetic" class="page">
+        <div class="container">
+            <h2 style="text-align: center; color: #667eea; margin-bottom: 3rem; font-size: 2.5rem;">Synthetic Wigs</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; font-size: 1.1rem;">Affordable, low-maintenance synthetic wigs that hold their style beautifully.</p>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">💫</div>
+                    <div class="product-info">
+                        <h3>Sleek Bob Synthetic</h3>
+                        <p>Classic bob cut, heat resistant, 10-14 inches</p>
+                        <div class="price">$79 - $129</div>
+                        <button class="buy-button">Contact to Order</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🎀</div>
+                    <div class="product-info">
+                        <h3>Long Straight Synthetic</h3>
+                        <p>Sleek and shiny, 18-24 inches</p>
+                        <div class="price">$89 - $149</div>
+                        <button class="buy-button">Contact to Order</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🌸</div>
+                    <div class="product-info">
+                        <h3>Curly Synthetic Wig</h3>
+                        <p>Bouncy curls, full volume, 14-20 inches</p>
+                        <div class="price">$99 - $159</div>
+                        <button class="buy-button">Contact to Order</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">💝</div>
+                    <div class="product-info">
+                        <h3>Wavy Synthetic Wig</h3>
+                        <p>Natural beach waves, 16-22 inches</p>
+                        <div class="price">$94 - $154</div>
+                        <button class="buy-button">Contact to Order</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🦋</div>
+                    <div class="product-info">
+                        <h3>Pixie Cut Synthetic</h3>
+                        <p>Short and sassy, easy to wear, 4-8 inches</p>
+                        <div class="price">$69 - $109</div>
+                        <button class="buy-button">Contact to Order</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🌺</div>
+                    <div class="product-info">
+                        <h3>Layered Synthetic Wig</h3>
+                        <p>Modern layers, natural movement, 12-18 inches</p>
+                        <div class="price">$84 - $144</div>
+                        <button class="buy-button">Contact to Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blend Wigs Page -->
+    <div id="blend" class="page">
+        <div class="container">
+            <h2 style="text-align: center; color: #667eea; margin-bottom: 3rem; font-size: 2.5rem;">Blend Wigs</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; font-size: 1.1rem;">The best of both worlds—combining human hair quality with synthetic durability.</p>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">🌟</div>
+                    <div class="product-info">
+                        <h3>Natural Blend Straight</h3>
+                        <p>Human-synthetic blend, silky straight, 16-22 inches</p>
+                        <div class="price">$179 - $279</div>
+                        <button class="buy-button">Contact to Order</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">✨</div>
+                    <div class="product-info">
+                        <h3>Wavy Blend Wig</h3>
+                        <p>Natural waves, heat-friendly blend, 14-20 inches</p>
+                        <div class="price">$189 - $289</div>
+                        <button class="buy-button">Contact to Order</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">💖</div>
+                    <div class="product-info">
+                        <h3>Curly Blend Wig</h3>
+                        <p>Defined curls, natural texture, 14-22 inches</p>
+                        <div class="price">$199 - $299</div>
+                        <button class="buy-button">Contact to Order</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🎨</div>
+                    <div class="product-info">
+                        <h3>Body Wave Blend</h3>
+                        <p>Elegant body waves, versatile styling, 18-24 inches</p>
+                        <div class="price">$194 - $294</div>
+                        <button class="buy-button">Contact to Order</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🌈</div>
+                    <div class="product-info">
+                        <h3>Layered Blend Wig</h3>
+                        <p>Modern layers, natural movement, 16-22 inches</p>
+                        <div class="price">$184 - $284</div>
+                        <button class="buy-button">Contact to Order</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">💎</div>
+                    <div class="product-info">
+                        <h3>Premium Blend Straight</h3>
+                        <p>Luxury blend, ultra-natural, 18-26 inches</p>
+                        <div class="price">$219 - $319</div>
+                        <button class="buy-button">Contact to Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <div class="container">
+            <div class="contact-info">
+                <h2>Get in Touch</h2>
+                <div class="contact-card">
+                    <h3>📱 Social Media</h3>
+                    <p>Follow us on X (Twitter)</p>
+                    <a href="https://x.com/WighavenbyNadz" target="_blank">@WighavenbyNadz</a>
+                </div>
+                <div class="contact-card">
+                    <h3>💬 Order & Inquiries</h3>
+                    <p>DM us on X for orders, custom requests, and any questions you may have. We typically respond within 24 hours!</p>
+                </div>
+                <div class="contact-card">
+                    <h3>⏰ Business Hours</h3>
+                    <p>Monday - Saturday: 9:00 AM - 7:00 PM<br>Sunday: 10:00 AM - 5:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 WighavenbyNadz. All rights reserved.</p>
+        <p>Follow us: <a href="https://x.com/WighavenbyNadz" target="_blank" style="color: #667eea;">@WighavenbyNadz</a></p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Add click handlers for Contact to Order buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const buyButtons = document.querySelectorAll('.buy-button');
+            buyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    showPage('contact');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
